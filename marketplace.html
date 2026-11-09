@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Marketplace Zona Pixel: tecnología, audífonos, cargadores, smartphones y más. Envíos rápidos y sin pagos por adelantado.">
+    <meta property="og:title" content="Marketplace Zona Pixel - Tecnología">
+    <meta property="og:description" content="Compra productos tecnológicos de calidad con entrega rápida y 0 pagos adelantados.">
+    <meta property="og:image" content="https://tusitio.com/img/logopequeño.png">
+    <meta property="og:url" content="https://tusitio.com/marketplace.html">
+    <meta property="og:type" content="website">
+    <title>Marketplace Zona Pixel - Tecnología</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="marketplace.css">
+    <style>
+        /* Estilos para emojis en marketplace */
+        .market-header h1 .emoji-title {
+            font-size: 1.8rem;
+        }
+        .product-img .emoji-icon {
+            font-size: 2.8rem;
+        }
+        .add-btn .emoji-btn {
+            font-size: 0.9rem;
+        }
+        .cart-item-icon .emoji-cart {
+            font-size: 1.2rem;
+        }
+        @media (max-width: 550px) {
+            .product-img .emoji-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="marketplace-container">
+    <div class="market-header">
+        <h1><span class="emoji-title">🏪</span> Tienda Zona Pixel</h1>
+        <a href="index.html" class="back-link">⬅️ Volver al sitio</a>
+    </div>
+    <div class="market-grid">
+        <!-- Catálogo de productos -->
+        <div class="products-section">
+            <h2>💾 Productos disponibles</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+        <!-- Carrito y formulario -->
+        <div class="cart-section">
+            <h2>🛒 Tu pedido</h2>
+            <div id="cartContainer"></div>
+            <div id="cartTotal" class="cart-total"></div>
+            <div class="form-section">
+                <h3>🚚 Datos de envío</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="nombre">👤 Nombre completo *</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">📞 Teléfono / WhatsApp *</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion">📍 Dirección de entrega *</label>
+                        <input type="text" id="direccion" required>
+                    </div>
+                    <button type="submit" class="send-btn" id="submitBtn">✉️ Confirmar pedido</button>
+                </form>
+                <p class="form-note">* El pedido se envía directamente a Zona Pixel sin que puedas modificar los datos.</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-market">
+        <p>© Zona Pixel - Calidad y confianza en tecnología</p>
+    </div>
+</div>
+
+<!-- Modal para detalle del producto -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">✕</span>
+        <div class="modal-body">
+            <div class="modal-img" id="modalImgContainer">
+                <!-- Aquí se inyectará la imagen o ícono -->
+            </div>
+            <div class="modal-info">
+                <h3 id="modalName"></h3>
+                <p class="modal-price" id="modalPrice"></p>
+                <p class="modal-description" id="modalDesc"></p>
+                <button id="modalAddToCart" class="add-btn-modal">🛒 Agregar al carrito</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="marketplace.js" defer></script>
+</body>
+</html>
